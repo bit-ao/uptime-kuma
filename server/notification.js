@@ -81,6 +81,7 @@ const GtxMessaging = require("./notification-providers/gtx-messaging");
 const Cellsynt = require("./notification-providers/cellsynt");
 const Onesender = require("./notification-providers/onesender");
 const GoWA = require("./notification-providers/gowa");
+const OMensageiro = require("./notification-providers/omensageiro");
 const Wpush = require("./notification-providers/wpush");
 const SendGrid = require("./notification-providers/send-grid");
 const Brevo = require("./notification-providers/brevo");
@@ -150,6 +151,7 @@ class Notification {
             new OneBot(),
             new Onesender(),
             new GoWA(),
+            new OMensageiro(),
             new Opsgenie(),
             new JiraServiceManagement(),
             new PagerDuty(),

@@ -272,6 +272,7 @@ export default {
                 Cellsynt: "Cellsynt",
                 gtxmessaging: "GtxMessaging",
                 octopush: "Octopush",
+                omensageiro: "O Mensageiro (SMS)",
                 Onesender: "Onesender",
                 SevenIO: "SevenIO",
                 SMSEagle: "SMSEagle",
