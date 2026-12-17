@@ -23,7 +23,8 @@ class OMensageiro extends NotificationProvider {
     async send(notification, msg, monitorJSON = null, heartbeatJSON = null) {
         const okMsg = "Sent Successfully.";
 
-        const baseUrl = String(notification.omensageiroUrl || "").replace(/\/+$/, "");
+        const rootUrl = String(notification.omensageiroUrl || "").trim().replace(/\/+$/, "");
+        const baseUrl = !rootUrl || /\/api\/v\d+$/.test(rootUrl) ? rootUrl : `${rootUrl}/api/v1`;
         const apiKey = String(notification.omensageiroApiKey || "").trim();
         const sender = String(notification.omensageiroSender || "").trim();
         const recipients = OMensageiro.recipients(notification.omensageiroRecipients);
