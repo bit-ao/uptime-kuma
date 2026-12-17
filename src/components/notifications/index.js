@@ -39,6 +39,7 @@ import OneBot from "./OneBot.vue";
 import Onesender from "./Onesender.vue";
 import GoWA from "./GoWA.vue";
 import OMensageiro from "./OMensageiro.vue";
+import TelcoSms from "./TelcoSms.vue";
 import Opsgenie from "./Opsgenie.vue";
 import JiraServiceManagement from "./JiraServiceManagement.vue";
 import PagerDuty from "./PagerDuty.vue";
@@ -140,6 +141,7 @@ const NotificationFormList = {
     Onesender: Onesender,
     gowa: GoWA,
     omensageiro: OMensageiro,
+    telcosms: TelcoSms,
     Opsgenie: Opsgenie,
     JiraServiceManagement: JiraServiceManagement,
     PagerDuty: PagerDuty,

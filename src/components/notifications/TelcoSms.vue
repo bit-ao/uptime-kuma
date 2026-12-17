@@ -1,45 +1,46 @@
 <template>
     <div class="mb-3">
-        <label for="TelcoSms-url" class="form-label">{{ $t("Base URL") }}</label>
+        <label for="telcosms-url" class="form-label">URL da API</label>
         <input
-            id="TelcoSms-url"
-            v-model="$parent.notification.url"
+            id="telcosms-url"
+            v-model="$parent.notification.telcosmsUrl"
             type="url"
-            placeholder="https://www.TelcoSms.co.ao/send_message"
+            placeholder="https://www.telcosms.co.ao/send_message"
             pattern="https?://.+"
             class="form-control"
             required
         />
-        <div class="form-text">TelcoSms API URL</div>
     </div>
 
-    <div class="col-md-6 mb-3">
-        <label for="TelcoSms-key" class="form-label">{{ $t("Key") }}</label>
-        <input
-            id="TelcoSms-key"
-            v-model="$parent.notification.key"
-            type="text"
-            autocomplete="off"
-            class="form-control"
+    <div class="mb-3">
+        <label for="telcosms-key" class="form-label">Chave</label>
+        <HiddenInput
+            id="telcosms-key"
+            v-model="$parent.notification.telcosmsKey"
+            :required="true"
+            autocomplete="new-password"
         />
     </div>
 
     <div class="mb-3">
-        <label for="TelcoSms-phones" class="form-label">{{ $t("phones") }}</label>
+        <label for="telcosms-phones" class="form-label">Telefones</label>
         <textarea
-            id="TelcoSms-phones"
-            v-model="$parent.notification.phones"
+            id="telcosms-phones"
+            v-model="$parent.notification.telcosmsPhones"
             class="form-control"
-            placeholder="9xxxxxxxx"
+            placeholder="9xxxxxxxx, 9xxxxxxxx"
             required
         ></textarea>
-        <div class="form-text">Contactos separados por ,</div>
+        <div class="form-text">Um por linha ou separados por vírgula.</div>
     </div>
 </template>
 
 <script>
-sexport default {
+import HiddenInput from "../HiddenInput.vue";
+
+export default {
     components: {
+        HiddenInput,
     },
 };
 </script>
