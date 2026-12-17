@@ -1,5 +1,6 @@
 const NotificationProvider = require("./notification-provider");
 const axios = require("axios");
+const { renderMessage } = require("./message-template");
 
 class GoWA extends NotificationProvider {
     name = "gowa";
@@ -66,10 +67,11 @@ class GoWA extends NotificationProvider {
         config = this.getAxiosConfigWithProxy(config);
 
         try {
+            const message = renderMessage(notification, msg, monitorJSON, heartbeatJSON);
             for (const phone of recipients) {
                 await axios.post(endpoint, {
                     phone,
-                    message: msg,
+                    message,
                 }, config);
             }
             return okMsg;
